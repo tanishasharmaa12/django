@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{% block title %}My Site{% endblock %}</title>
+  <style>
+    body { font-family: Arial; }
+    nav { background-color: #333; padding: 10px; }
+    nav a {
+      color: white; padding: 10px 20px; text-decoration: none;
+      display: inline-block;
+    }
+    nav a:hover { background-color: #575757; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'about' %}">About Us</a>
+    <a href="{% url 'contact' %}">Contact Us</a>
+  </nav>
+        
+  <div>
+    {% block content %}
+    {% endblock %}
+  </div>
+  <h1>Enter the Details Here</h1>
+  <form action="" method="post">
+    {% csrf_token %}
+    <input type="text" name="name" id="" placeholder="Enter Your Name">
+    <input type="text" name="number" id="" placeholder="Enter Your Password">
+    <button type="submit">submit</button></form> <br>
+  <div>
+     
+     {% for i in data %}
+        {{i.name}}-{{i.number}}<br>
+     {% endfor %}
+        
+  </div>
+</body>
+</html>
